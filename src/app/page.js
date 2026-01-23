@@ -2,19 +2,20 @@
 
 export default function Home() {
   return (
-    <div className="min-h-screen grid grid-cols-1 md:grid-cols-2 bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen grid grid-cols-1 md:grid-cols-2 bg-gray-50">
 
       {/* LEFT – CARD */}
       <div className="flex items-center justify-center px-6">
-        <div className="w-full max-w-sm bg-white/90 dark:bg-gray-800
-                        backdrop-blur-xl rounded-3xl p-8
-                        shadow-2xl border border-gray-100 dark:border-gray-700">
-
-          <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">
+        <div
+          className="w-full max-w-sm bg-white/90
+                     backdrop-blur-xl rounded-3xl p-8
+                     shadow-2xl border border-gray-100"
+        >
+          <h2 className="text-3xl font-extrabold text-gray-900">
             Welcome 👋
           </h2>
 
-          <p className="text-gray-500 dark:text-gray-400 mt-2 mb-8">
+          <p className="text-gray-500 mt-2 mb-8">
             Choose an option to continue
           </p>
 
@@ -32,9 +33,9 @@ export default function Home() {
           <a
             href="/signup"
             className="block w-full text-center py-3 rounded-xl
-                       font-semibold text-indigo-600 dark:text-indigo-400
-                       border border-indigo-600 dark:border-indigo-400
-                       hover:bg-indigo-50 dark:hover:bg-gray-700
+                       font-semibold text-indigo-600
+                       border border-indigo-600
+                       hover:bg-indigo-50
                        transition"
           >
             Create account
@@ -65,7 +66,6 @@ export default function Home() {
           </p>
         </div>
       </div>
-
     </div>
   );
 }
