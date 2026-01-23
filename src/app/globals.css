@@ -5,9 +5,9 @@
 body {
   @apply bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100;
 }
-html.dark {
-  background-color: #111827; /* gray-900 */
-}
+/* html.dark {
+  background-color: #111827; gray-900
+} */
 
 
 .input {
