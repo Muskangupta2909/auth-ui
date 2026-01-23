@@ -2,14 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
-.auth-input {
-  @apply w-full px-4 py-3 rounded-2xl
-  bg-[#334155] text-white placeholder-gray-300
-  focus:outline-none focus:ring-2 focus:ring-indigo-500;
+body {
+  @apply bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100;
+}
+/* html.dark {
+  background-color: #111827; gray-900
+} */
+
+
+.input {
+  @apply w-full px-4 py-3 mb-5 rounded-xl
+  border border-gray-300
+  focus:outline-none focus:ring-2 focus:ring-indigo-400
+  transition;
 }
 
-.social-btn {
-  @apply flex-1 py-3 rounded-2xl
-  bg-[#334155] text-white text-sm
-  hover:bg-[#475569] transition;
+
+.btn {
+  @apply w-full py-3 rounded-xl font-semibold text-white
+  bg-gradient-to-r from-indigo-500 to-purple-500
+  hover:from-indigo-600 hover:to-purple-600
+  transition-all;
 }

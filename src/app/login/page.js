@@ -2,69 +2,176 @@
 import { useState } from "react";
 
 export default function Login() {
-  const [show, setShow] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleLogin = async () => {
+    setError("");
+
+    if (!email || !password) {
+      setError("Please fill all fields");
+      return;
+    }
+
+    if (!email.includes("@")) {
+      setError("Invalid email address");
+      return;
+    }
+
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/login`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email,
+            password,
+          }),
+        }
+      );
+
+      const text = await res.text();
+
+      if (!res.ok) {
+        setError(text || "Invalid email or password");
+        return;
+      }
+
+      alert("Login successful");
+      localStorage.setItem("isLoggedIn", "true");
+      window.location.href = "/dashboard";
+    } catch (err) {
+      setError("Something went wrong. Try again.");
+    }
+  };
 
   return (
-    <div className="min-h-screen flex items-center justify-center
-      bg-gradient-to-br from-[#0b1c2d] via-[#14213d] to-[#fca311]">
+    <div className="min-h-screen grid grid-cols-1 md:grid-cols-2 bg-gray-50">
 
-      {/* 📱 MOBILE CARD */}
-      <div className="relative w-[340px] h-[640px]
-        bg-[#1e293b] rounded-[40px] overflow-hidden shadow-2xl">
+      {/* LEFT – LOGIN FORM */}
+      <div className="flex items-center justify-center px-6">
+        <div
+          className="w-full max-w-sm bg-white/90
+                     backdrop-blur-xl rounded-3xl p-8
+                     shadow-2xl border border-gray-100"
+        >
+          <h2 className="text-3xl font-extrabold text-gray-900">
+            Sign in
+          </h2>
 
-        {/* 🔵 TOP CURVE */}
-        <div className="h-28 bg-gradient-to-r from-indigo-600 to-purple-600
-                        rounded-b-[60px] flex items-center px-6 text-white">
-          <div>
-            <p className="text-sm opacity-80">Sign In</p>
-            <h2 className="text-2xl font-bold">Welcome Back!</h2>
-          </div>
-        </div>
+          <p className="text-gray-500 mt-2 mb-8">
+            Welcome back 👋 Please login
+          </p>
 
-        {/* 🧾 FORM */}
-        <div className="px-6 mt-8 space-y-4">
+          {error && (
+            <p className="text-red-500 text-sm mb-4">{error}</p>
+          )}
+
+          {/* EMAIL */}
           <input
-            placeholder="Email"
-            className="auth-input"
+            className="input"
+            placeholder="Email address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
 
-          <div className="relative">
+          {/* PASSWORD */}
+          <div className="relative mb-5">
             <input
-              type={show ? "text" : "password"}
+              className="input pr-14 h-12"
+              type={showPassword ? "text" : "password"}
               placeholder="Password"
-              className="auth-input pr-12"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
             />
+
             <button
-              onClick={() => setShow(!show)}
-              className="absolute right-4 top-1/2 -translate-y-1/2
-                         text-gray-400">
-              👁
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-1/2 -translate-y-1/2
+                         w-10 h-10 flex items-center justify-center
+                         rounded-full text-gray-500
+                         hover:text-indigo-600 hover:bg-indigo-100
+                         transition"
+            >
+              {showPassword ? (
+                /* eye-off */
+                <svg
+                  width="20"
+                  height="20"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M3 3l18 18" />
+                  <path d="M10.58 10.58A2 2 0 0 0 12 14a2 2 0 0 0 1.42-.58" />
+                  <path d="M9.88 5.09A9.77 9.77 0 0 1 12 5c7 0 11 7 11 7" />
+                </svg>
+              ) : (
+                /* eye */
+                <svg
+                  width="20"
+                  height="20"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M1 12s4-7 11-7 11 7 11 7" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              )}
             </button>
           </div>
 
-          <button className="w-full py-4 rounded-2xl
-            bg-indigo-600 text-white font-bold text-lg
-            active:scale-95 transition">
-            Sign In
+          {/* LOGIN BUTTON */}
+          <button
+            onClick={handleLogin}
+            className="w-full py-3 rounded-xl font-semibold text-white
+                       bg-gradient-to-r from-indigo-600 to-purple-600
+                       hover:from-indigo-700 hover:to-purple-700
+                       shadow-lg hover:shadow-xl transition"
+          >
+            Sign in
           </button>
-        </div>
 
-        {/* ➖ DIVIDER */}
-        <div className="flex items-center gap-3 px-6 mt-6 text-gray-400 text-sm">
-          <div className="h-px bg-gray-600 flex-1" />
-          or
-          <div className="h-px bg-gray-600 flex-1" />
-        </div>
+          <p className="text-xs text-center text-gray-400 mt-4">
+            Secure login • Encrypted credentials
+          </p>
 
-        {/* 🔘 SOCIAL */}
-        <div className="px-6 mt-4 flex gap-4">
-          <button className="social-btn">Google</button>
-          <button className="social-btn">Facebook</button>
+          <p className="text-sm text-gray-500 mt-6 text-center">
+            Don’t have an account?
+            <a href="/signup" className="text-indigo-600 ml-1 font-medium">
+              Sign up
+            </a>
+          </p>
         </div>
+      </div>
 
-        {/* ⚪ BOTTOM CURVE */}
-        <div className="absolute bottom-0 w-full h-24
-          bg-[#0f172a] rounded-t-[60px]" />
+      {/* RIGHT – IMAGE / CONTENT */}
+      <div
+        className="hidden md:flex items-center justify-center
+                   bg-cover bg-center relative"
+        style={{
+          backgroundImage:
+            "url(https://images.unsplash.com/photo-1521737604893-d14cc237f11d)",
+        }}
+      >
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative text-white max-w-md px-8">
+          <h3 className="text-3xl font-bold mb-3">
+            Authentication System
+          </h3>
+          <p className="text-gray-200">
+            Secure login platform built with Next.js and Golang.
+          </p>
+        </div>
       </div>
     </div>
   );
